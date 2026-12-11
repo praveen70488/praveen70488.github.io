@@ -1,4 +1,4 @@
-/* Praveen Sharma — tools site. System fonts only (no outside requests), light and dark. */
+/* Clipbeam website (was: Praveen Sharma — tools site). System fonts only (no outside requests), light and dark. */
 :root{--ink:#151a2d;--muted:#5f6680;--line:#e3e6ef;--bg:#f5f6fa;--surface:#fff;--brand:#5458e8;--brand-soft:#ecedff;--radius:16px;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--ink:#e8eaf4;--muted:#a3a9c2;--line:#2a2f45;--bg:#0f1220;--surface:#171b2e;--brand:#8b8eff;--brand-soft:#23264a}}
 *{box-sizing:border-box}
@@ -54,3 +54,19 @@ footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-bet
 @media (prefers-color-scheme:dark){:root{--on-brand:#0f1220}}
 .btn{color:var(--on-brand)}
 .card h2.ch{margin:0 0 6px;font-size:18px} /* home card title: h2 so headings go in order (was h3) */
+
+/* 11 Dec 2026: one menu for every screen — links in one row when they fit, otherwise behind the "Menu" button
+   (native popover; assets/nav.js decides). Replaces the wrapping link row (header.top .wrap flex-wrap:wrap above). */
+header.top .wrap{flex-wrap:nowrap}
+header.top .wrap>*{flex-shrink:0;white-space:nowrap}
+.menu-btn{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;anchor-name:--menu-btn}
+.menu-btn:focus-visible,header.top nav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.site-menu{list-style:none;margin:0;padding:8px;position:fixed;inset:auto;top:68px;top:anchor(--menu-btn bottom);right:12px;inline-size:min(80dvw,18rem);max-block-size:calc(100dvh - 6rem);overflow:auto;margin-block-start:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.site-menu li a{display:block;padding:10px 12px}
+header.top nav a[aria-current]{font-weight:600}
+header.top.is-wide .menu-btn{display:none}
+header.top.is-wide .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+header.top.is-wide .site-menu li a{display:inline-block;padding:6px 10px}
+header.top.is-measuring *{transition:none!important}
+@supports not selector(:popover-open){header.top:not(.is-wide) .site-menu:not(.open){display:none}}
+@media (forced-colors:active){header.top nav a[aria-current]{text-decoration:underline}}
