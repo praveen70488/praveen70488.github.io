@@ -68,7 +68,8 @@ header.top.is-wide .menu-btn{display:none}
 header.top.is-wide .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 header.top.is-wide .site-menu li a{display:inline-block;padding:6px 10px}
 header.top.is-measuring *{transition:none!important}
-@supports not selector(:popover-open){header.top:not(.is-wide) .site-menu:not(.open){display:none}}
+/* was: @supports not selector(:popover-open){header.top:not(.is-wide) .site-menu:not(.open){display:none}} */
+@supports not selector(:popover-open){header.top.is-narrow .site-menu:not(.open){display:none}}
 @media (forced-colors:active){header.top nav a[aria-current]{text-decoration:underline}}
 
 /* 11 Dec 2026: feature sections (text + screens) and screenshot sliders; replaces the plain screen gallery */
@@ -111,3 +112,10 @@ header.top.is-measuring *{transition:none!important}
 
 /* 11 Dec 2026: the menu looks the same on every page (the demo page sets its own smaller body font) */
 header.top{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+
+/* 11 Dec 2026: first paint on wide screens already shows the row (nav.js then measures and adds .is-wide or .is-narrow) */
+@media (min-width:680px){ /* the row needs about 665px; was 760px */
+header.top:not(.is-narrow) .menu-btn{display:none}
+header.top:not(.is-narrow) .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+header.top:not(.is-narrow) .site-menu li a{display:inline-block;padding:6px 10px}
+}

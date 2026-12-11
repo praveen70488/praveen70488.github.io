@@ -7,6 +7,8 @@
   const menu = header.querySelector('.site-menu');
   const btn = header.querySelector('.menu-btn');
   if (!inner || !menu || !btn) return;
+  // 11 Dec 2026: before this runs, CSS shows the row on wide screens (min-width 680px; the row needs about 665px), so the menu does not
+  // jump from the Menu button to the row on every page load; this script only corrects the guess.
   const native = Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
   const isOpen = () => (native ? menu.matches(':popover-open') : menu.classList.contains('open'));
   const close = () => { if (native) { if (isOpen()) menu.hidePopover(); } else { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } };
@@ -17,10 +19,12 @@
     if (!wasWide && w <= lastW) { lastW = w; return; }   // collapsed: measure again only when the header got wider
     const open = isOpen();
     header.classList.add('is-measuring', 'is-wide');
+    header.classList.remove('is-narrow');
     menu.removeAttribute('popover');
     const fits = inner.scrollWidth <= inner.clientWidth;
     if (!fits) {
       header.classList.remove('is-wide');
+      header.classList.add('is-narrow');
       menu.setAttribute('popover', 'auto');
       if (open && native) menu.showPopover();
     }
