@@ -16,3 +16,20 @@ header.top{flex:none}
 .demo{flex:1;min-height:0;display:flex}
 aside,.demo main{height:100%}
 @media (max-width:820px){.demo{flex-direction:column}.demo main{height:100%}aside{z-index:20}}
+
+/* 11 Dec 2026: same light/dark theme as the rest of the site (colours from assets/site.css). The fixed colours above stay as the fallback. */
+body{color:var(--ink);background:var(--bg)}
+aside{background:var(--surface);border-right-color:var(--line)}
+aside h1{border-bottom-color:var(--line)}
+aside li{color:var(--muted)}
+aside li:hover{background:var(--bg)}
+aside li.on{background:var(--brand-soft);color:var(--brand)}
+aside li b{background:var(--line);color:var(--ink)}
+aside li.on b{background:var(--brand);color:var(--on-brand)}
+.card{background:var(--surface);border-left-color:var(--brand)}
+.card small,.card p,.cnt{color:var(--muted)}
+.bar{background:var(--surface);border-top-color:var(--line)}
+.bar button{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.bar button.pr{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.prog{background:var(--line)}
+.prog i{background:var(--brand)}

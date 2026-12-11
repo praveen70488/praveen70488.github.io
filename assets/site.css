@@ -48,3 +48,9 @@ footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-bet
 /* 11 Dec 2026: replaces inline style attributes (needed for the Content-Security-Policy) */
 .card.plain{text-decoration:none;color:inherit}.ico{vertical-align:-7px;border-radius:7px}.gallery figure{margin:0}
 .muted{color:var(--muted)}
+
+/* 11 Dec 2026: text on brand-coloured buttons — white on light theme, dark on dark theme (white on the light dark-theme brand was hard to read) */
+:root{--on-brand:#fff}
+@media (prefers-color-scheme:dark){:root{--on-brand:#0f1220}}
+.btn{color:var(--on-brand)}
+.card h2.ch{margin:0 0 6px;font-size:18px} /* home card title: h2 so headings go in order (was h3) */
