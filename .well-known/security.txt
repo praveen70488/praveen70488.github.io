@@ -1,0 +1,4 @@
+Contact: mailto:praveen70488@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://praveen70488.github.io/.well-known/security.txt

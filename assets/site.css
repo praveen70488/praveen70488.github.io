@@ -44,3 +44,6 @@ dialog.lightbox .bar button{font:600 14px system-ui,sans-serif;border:0;border-r
 footer.site{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:14px}
 footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:640px){.doc{padding:20px 18px;margin:16px 10px}.hero{padding:34px 0 18px}}
+
+/* 11 Dec 2026: replaces inline style attributes (needed for the Content-Security-Policy) */
+.card.plain{text-decoration:none;color:inherit}.ico{vertical-align:-7px;border-radius:7px}.gallery figure{margin:0}
