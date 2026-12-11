@@ -2,7 +2,8 @@
 (function () {
   var dlg = document.getElementById('lb'); if (!dlg) return;
   var img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
-  document.querySelectorAll('.gallery button[data-full]').forEach(function (b) {
+  // was: document.querySelectorAll('.gallery button[data-full]')
+  document.querySelectorAll('button[data-full]').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = b.querySelector('img');
       img.src = b.dataset.full; img.alt = b.dataset.alt; img.width = t.naturalWidth; img.height = t.naturalHeight;

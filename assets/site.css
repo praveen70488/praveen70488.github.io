@@ -70,3 +70,41 @@ header.top.is-wide .site-menu li a{display:inline-block;padding:6px 10px}
 header.top.is-measuring *{transition:none!important}
 @supports not selector(:popover-open){header.top:not(.is-wide) .site-menu:not(.open){display:none}}
 @media (forced-colors:active){header.top nav a[aria-current]{text-decoration:underline}}
+
+/* 11 Dec 2026: feature sections (text + screens) and screenshot sliders; replaces the plain screen gallery */
+.feature{display:grid;gap:28px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.feature:first-of-type{border-top:0;padding-top:12px}
+@media (min-width:900px){.feature{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}.feature:nth-of-type(even) .ftext{order:2}}
+.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--brand);margin:0 0 6px}
+.feature h3{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.ftext>p{color:var(--muted);margin:0 0 6px}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;display:grid;place-items:center}
+.cta{margin:18px 0 0}
+.frame{aspect-ratio:16/10;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(21,26,45,.10)}
+.zoom{all:unset;cursor:zoom-in;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px}
+.zoom:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px}
+.fmedia figure{margin:0}
+.fmedia figcaption,.plan-shot figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+.plan-shot{max-width:640px;margin:22px auto 0}
+.carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"track track track" "prev dots next";gap:12px 8px;align-items:center}
+.c-controls{display:contents}
+.c-btn[data-dir="prev"]{grid-area:prev}.c-btn[data-dir="next"]{grid-area:next}
+.c-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--muted);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
+.c-btn:disabled{opacity:.35;cursor:default}
+.c-track{grid-area:track;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;position:relative;scrollbar-width:none;touch-action:manipulation;min-width:0;padding:4px 2px 2px}
+.c-track>div{flex:0 0 100%;scroll-snap-align:center}
+.c-track:focus-visible{outline:3px solid var(--brand);outline-offset:4px;border-radius:var(--radius)}
+.c-markers{grid-area:dots;display:flex;justify-content:center;gap:4px}
+.c-markers button{width:32px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.c-markers button::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--line);border:1px solid var(--muted);box-sizing:border-box}
+.c-markers button[aria-current="true"]::before{width:26px;background:var(--brand);border-color:var(--brand)}
+.c-btn:focus-visible,.c-markers button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.c-track{scroll-behavior:smooth}}
+@media (forced-colors:active){.c-markers button[aria-current="true"]::before{background:Highlight}}
+
+/* anchor links (#features, #plans) stop below the sticky menu */
+[id]{scroll-margin-top:76px}
