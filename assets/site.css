@@ -108,3 +108,6 @@ header.top.is-measuring *{transition:none!important}
 
 /* anchor links (#features, #plans) stop below the sticky menu */
 [id]{scroll-margin-top:76px}
+
+/* 11 Dec 2026: the menu looks the same on every page (the demo page sets its own smaller body font) */
+header.top{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
