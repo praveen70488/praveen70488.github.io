@@ -47,3 +47,4 @@ footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-bet
 
 /* 11 Dec 2026: replaces inline style attributes (needed for the Content-Security-Policy) */
 .card.plain{text-decoration:none;color:inherit}.ico{vertical-align:-7px;border-radius:7px}.gallery figure{margin:0}
+.muted{color:var(--muted)}
