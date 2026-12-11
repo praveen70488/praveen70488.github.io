@@ -115,7 +115,8 @@ header.top{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 
 /* 11 Dec 2026: first paint on wide screens already shows the row (nav.js then measures and adds .is-wide or .is-narrow) */
 /* was: @media (min-width:680px){ the row needed about 665px before the theme switch */
-@media (min-width:790px){ /* the row with the theme switch needs about 780px */
+/* was: @media (min-width:790px){ with the text theme switch and the Features link (about 780px) */
+@media (min-width:630px){ /* the row needs about 620px: no Features link, icon-only theme switch */
 header.top:not(.is-narrow) .menu-btn{display:none}
 header.top:not(.is-narrow) .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 header.top:not(.is-narrow) .site-menu li a{display:inline-block;padding:6px 10px}
@@ -144,3 +145,9 @@ header.top.is-wide .theme-btn{display:inline-block;inline-size:auto;padding:6px 
 :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .to-light{display:none}
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .to-dark{display:none}
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .to-light{display:inline}
+
+/* 11 Dec 2026: theme switch shows only the icon (label kept for screen readers); Features link removed from the menu */
+.theme-btn{font-size:20px;line-height:1.1;color:var(--ink)} /* was 18px, muted colour: moon looked faint */
+/* the sun and moon icons differ in width: fixed button width so the row does not grow by a pixel after switching */
+header.top.is-wide .theme-btn,header.top:not(.is-narrow) .theme-btn{inline-size:40px;padding-inline:0;text-align:center}
+@media (max-width:629px){header.top:not(.is-wide) .theme-btn{inline-size:100%;padding-inline:12px;text-align:start}}

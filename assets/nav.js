@@ -7,7 +7,7 @@
   const menu = header.querySelector('.site-menu');
   const btn = header.querySelector('.menu-btn');
   if (!inner || !menu || !btn) return;
-  // 11 Dec 2026: before this runs, CSS shows the row on wide screens (min-width 790px; the row needs about 780px with the theme switch; was 680px), so the menu does not
+  // 11 Dec 2026: before this runs, CSS shows the row on wide screens (min-width 630px; the row needs about 620px; was 680px, then 790px), so the menu does not
   // jump from the Menu button to the row on every page load; this script only corrects the guess.
   const native = Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
   const isOpen = () => (native ? menu.matches(':popover-open') : menu.classList.contains('open'));
