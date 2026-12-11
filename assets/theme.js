@@ -2,7 +2,7 @@
 // Loaded in <head> without defer, right after <meta name="color-scheme">, so the saved choice applies before the page paints.
 // Two states: follow the system (nothing saved) or the opposite of the system (saved as "light" or "dark").
 (() => {
-  const KEY = 'screenhow-theme';
+  const KEY = 'site-theme';   // fixed name, does not follow the product name (was 'screenhow-theme')
   const SYSTEM = 'light dark';
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (!meta) return;

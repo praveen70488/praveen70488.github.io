@@ -1,0 +1,5 @@
+{
+  "_note": "The product name for the whole website. Change it here, then run: python3 tools/build.py (dry run), then python3 tools/build.py --apply",
+  "name": "Screenhow",
+  "slug": "screenhow"
+}
