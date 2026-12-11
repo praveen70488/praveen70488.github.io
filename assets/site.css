@@ -1,4 +1,4 @@
-/* Clipbeam website (was: Praveen Sharma — tools site). System fonts only (no outside requests), light and dark. */
+/* Screenhow website (was: Praveen Sharma — tools site). System fonts only (no outside requests), light and dark. */
 :root{--ink:#151a2d;--muted:#5f6680;--line:#e3e6ef;--bg:#f5f6fa;--surface:#fff;--brand:#5458e8;--brand-soft:#ecedff;--radius:16px;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--ink:#e8eaf4;--muted:#a3a9c2;--line:#2a2f45;--bg:#0f1220;--surface:#171b2e;--brand:#8b8eff;--brand-soft:#23264a}}
 *{box-sizing:border-box}

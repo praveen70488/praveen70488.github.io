@@ -1,4 +1,4 @@
-// Clipbeam website: screenshot sliders. Native scroll-snap track; Previous/Next and dot buttons; the current
+// Screenhow website: screenshot sliders. Native scroll-snap track; Previous/Next and dot buttons; the current
 // screen is announced after scrolling settles. Without this script the track still scrolls and snaps.
 (() => {
   document.querySelectorAll('.carousel').forEach((car) => {

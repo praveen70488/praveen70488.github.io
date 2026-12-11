@@ -1,8 +1,8 @@
-// Clipbeam website: light/dark theme switch (11 Dec 2026).
+// Screenhow website: light/dark theme switch (11 Dec 2026).
 // Loaded in <head> without defer, right after <meta name="color-scheme">, so the saved choice applies before the page paints.
 // Two states: follow the system (nothing saved) or the opposite of the system (saved as "light" or "dark").
 (() => {
-  const KEY = 'clipbeam-theme';
+  const KEY = 'screenhow-theme';
   const SYSTEM = 'light dark';
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (!meta) return;

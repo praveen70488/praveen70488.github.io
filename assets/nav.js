@@ -1,4 +1,4 @@
-// Clipbeam website menu: links in one row when they fit; otherwise behind the "Menu" button (a native popover).
+// Screenhow website menu: links in one row when they fit; otherwise behind the "Menu" button (a native popover).
 // Measured, not a fixed breakpoint, so adding a link moves the switch point by itself.
 (() => {
   const header = document.querySelector('header.top');
