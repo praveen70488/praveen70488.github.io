@@ -114,10 +114,12 @@ header.top.is-measuring *{transition:none!important}
 header.top{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
 
 /* 11 Dec 2026: first paint on wide screens already shows the row (nav.js then measures and adds .is-wide or .is-narrow) */
-@media (min-width:680px){ /* the row needs about 665px; was 760px */
+/* was: @media (min-width:680px){ the row needed about 665px before the theme switch */
+@media (min-width:790px){ /* the row with the theme switch needs about 780px */
 header.top:not(.is-narrow) .menu-btn{display:none}
 header.top:not(.is-narrow) .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 header.top:not(.is-narrow) .site-menu li a{display:inline-block;padding:6px 10px}
+header.top:not(.is-narrow) .theme-btn{inline-size:auto;padding:6px 10px}
 }
 
 /* pricing intro line; plan screen now sits in its own row (.feature) below the price cards */
@@ -126,3 +128,19 @@ header.top:not(.is-narrow) .site-menu li a{display:inline-block;padding:6px 10px
 
 /* when a section of this page is highlighted, the page link (Home) goes back to normal */
 header.top .site-menu:has([aria-current="location"]) [aria-current="page"]{background:none;color:var(--muted);font-weight:400}
+
+/* 11 Dec 2026: theme switch in the menu (assets/theme.js sets <meta name="color-scheme"> to "light", "dark" or "light dark").
+   Without JS the meta stays "light dark" and the page follows the system as before. */
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light;--ink:#151a2d;--muted:#5f6680;--line:#e3e6ef;--bg:#f5f6fa;--surface:#fff;--brand:#5458e8;--brand-soft:#ecedff;--on-brand:#fff}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark;--ink:#e8eaf4;--muted:#a3a9c2;--line:#2a2f45;--bg:#0f1220;--surface:#171b2e;--brand:#8b8eff;--brand-soft:#23264a;--on-brand:#0f1220}
+:root:not(.has-theme) .theme-item{display:none}
+.theme-btn{font:inherit;font-size:15px;color:var(--muted);background:none;border:0;border-radius:8px;padding:10px 12px;display:block;inline-size:100%;text-align:start;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{background:var(--brand-soft)}
+.theme-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+header.top.is-wide .theme-btn{display:inline-block;inline-size:auto;padding:6px 10px}
+.theme-btn .to-light{display:none}
+@media (prefers-color-scheme:dark){.theme-btn .to-dark{display:none}.theme-btn .to-light{display:inline}}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .to-dark{display:inline}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .to-light{display:none}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .to-dark{display:none}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .to-light{display:inline}
