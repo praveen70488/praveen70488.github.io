@@ -37,4 +37,25 @@
   menu.addEventListener('click', (e) => { if (e.target.closest('a') && !header.classList.contains('is-wide')) close(); });
   new ResizeObserver(layout).observe(inner);
   layout();
+
+  // 11 Dec 2026: on a page whose sections the menu links to (#features, #plans), highlight the section on screen,
+  // so "Features" or "Pricing" lights up after a click instead of "Home" staying lit. Home keeps aria-current="page".
+  const norm = (p) => p.replace(/index\.html$/, '');
+  const secs = [...menu.querySelectorAll('a[href*="#"]')].map((a) => {
+    const u = new URL(a.href, location.href);
+    return norm(u.pathname) === norm(location.pathname) ? [a, document.getElementById(decodeURIComponent(u.hash.slice(1)))] : null;
+  }).filter((x) => x && x[1]);
+  if (secs.length) {
+    let tick = 0;
+    const spy = () => {
+      tick = 0;
+      const line = header.offsetHeight + 48;   // just under the sticky menu
+      let cur = null;
+      for (const [a, sec] of secs) { const r = sec.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = a; }
+      for (const [a] of secs) { if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }
+    };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true });
+    addEventListener('hashchange', spy);
+    spy();
+  }
 })();

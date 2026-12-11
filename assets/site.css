@@ -119,3 +119,10 @@ header.top:not(.is-narrow) .menu-btn{display:none}
 header.top:not(.is-narrow) .site-menu{position:static;display:flex;gap:4px;inline-size:auto;max-block-size:none;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 header.top:not(.is-narrow) .site-menu li a{display:inline-block;padding:6px 10px}
 }
+
+/* pricing intro line; plan screen now sits in its own row (.feature) below the price cards */
+.sub{color:var(--muted);margin:-6px 0 16px;max-width:62ch}
+#plans .feature{margin-top:24px}
+
+/* when a section of this page is highlighted, the page link (Home) goes back to normal */
+header.top .site-menu:has([aria-current="location"]) [aria-current="page"]{background:none;color:var(--muted);font-weight:400}
