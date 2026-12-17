@@ -151,3 +151,8 @@ header.top.is-wide .theme-btn{display:inline-block;inline-size:auto;padding:6px 
 /* the sun and moon icons differ in width: fixed button width so the row does not grow by a pixel after switching */
 header.top.is-wide .theme-btn,header.top:not(.is-narrow) .theme-btn{inline-size:40px;padding-inline:0;text-align:center}
 @media (max-width:629px){header.top:not(.is-wide) .theme-btn{inline-size:100%;padding-inline:12px;text-align:start}}
+
+/* 17 Dec 2026: feature sections without a screenshot (fewer screens on the page) */
+.feature.text-only{grid-template-columns:1fr}
+.feature.text-only .ftext{max-width:62ch}
+.feature .cta{margin:16px 0 0}
